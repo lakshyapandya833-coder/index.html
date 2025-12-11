@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kunj Foam & Furnishing</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body{
+            background: linear-gradient(135deg,#ffffff,#e6f0ff,#d0e3ff);
+            color:#003366;
+            overflow-x:hidden;
+        }
+        header{
+            width:100%;
+            padding:20px 5%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:rgba(255,255,255,0.6);
+            backdrop-filter:blur(10px);
+            position:sticky;
+            top:0;
+            z-index:1000;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+        header h1{
+            font-size:32px;
+            font-weight:700;
+            color:#001f4d;
+            text-shadow:1px 1px 3px rgba(0,0,0,0.2);
+        }
+        nav a{
+            margin-left:20px;
+            text-decoration:none;
+            color:#003366;
+            font-weight:600;
+        }
+        .hero{
+            width:100%;
+            height:90vh;
+            background:url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1600') center/cover;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            color:white;
+            position:relative;
+        }
+        .hero::after{
+            content:"";
+            position:absolute;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.4);
+            top:0;left:0;
+        }
+        .hero-content{
+            position:relative;
+            z-index:2;
+        }
+        .hero h2{
+            font-size:45px;
+            font-weight:700;
+        }
+        .btn{
+            background:#D4AF37;
+            color:white;
+            padding:12px 30px;
+            margin-top:20px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:18px;
+        }
+        section{
+            padding:60px 5%;
+        }
+        .sofa-gallery{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:20px;
+        }
+        .sofa-gallery img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+            border-radius:12px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.15);
+        }
+        .brands{
+            display:flex;
+            justify-content:center;
+            gap:40px;
+            flex-wrap:wrap;
+        }
+        .brand{
+            background:white;
+            padding:15px 25px;
+            border-radius:10px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.15);
+            font-size:20px;
+            font-weight:600;
+        }
+        footer{
+            background:#001f3f;
+            color:white;
+            padding:40px 5%;
+            text-align:center;
+        }
+        .contact-box{
+            margin-top:20px;
+        }
+        .contact-box input, .contact-box textarea{
+            width:100%;
+            padding:12px;
+            margin-top:10px;
+            border-radius:6px;
+            border:none;
+            outline:none;
+        }
+        .send-btn{
+            background:#D4AF37;
+            color:white;
+            padding:12px 30px;
+            border:none;
+            margin-top:10px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:18px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Kunj Foam & Furnishing</h1>
+    <nav>
+        <a href="#sofas">Sofas</a>
+        <a href="#brands">Brands</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="hero-content">
+        <h2>Premium Sofas • Mattresses • Furnishings</h2>
+        <p>Best Quality • Best Price • Trusted Since Years</p>
+        <a href="#contact"><button class="btn">Contact Us</button></a>
+    </div>
+</div>
+
+<section id="sofas">
+    <h2>Our Sofa Collection</h2>
+    <div class="sofa-gallery">
+        <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=900" />
+        <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=900" />
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900" />
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900" />
+    </div>
+</section>
+
+<section id="brands">
+    <h2>Available Brands</h2>
+    <div class="brands">
+        <div class="brand">Sleepwell</div>
+        <div class="brand">Kurlon</div>
+        <div class="brand">Duroflex</div>
+        <div class="brand">Coirfit</div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p><b>Address:</b> Surbhi Complex, Sagwara, Dungarpur, Rajasthan</p>
+    <p><b>Google Maps:</b> <a href="https://maps.app.goo.gl/yaAdGXwLB2yNcrmv6" target="_blank">Open Location</a></p>
+    <p><b>Phone:</b> 6378972406</p>
+
+    <div class="contact-box">
+        <h3>Send Message</h3>
+        <input id="msg" type="text" placeholder="Type your message..." />
+        <button class="send-btn" onclick="sendSMS()">Send SMS</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Kunj Foam & Furnishing • All Rights Reserved</p>
+</footer>
+
+<script>
+function sendSMS(){
+    let text = document.getElementById('msg').value;
+    window.location.href = `sms:6378972406?body=${encodeURIComponent(text)}`;
+}
+</script>
+
+</body>
+</html>
